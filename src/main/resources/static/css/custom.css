@@ -1,0 +1,154 @@
+/* ===== Variables Globales ===== */
+:root {
+    --primary-red: #ef4444;
+    --secondary-gray: #1f2937;
+    --accent-yellow: #fbbf24;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Animations Globales ===== */
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ===== Scrollbar Personnalisée ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #dc2626;
+}
+
+/* ===== Générique ===== */
+body {
+    scroll-behavior: smooth;
+}
+
+/* ===== Cartes ===== */
+.card-plat {
+    transition: var(--transition);
+}
+
+.card-plat:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== Badges ===== */
+.badge-hot {
+    animation: pulse 2s infinite;
+}
+
+/* ===== Boutons ===== */
+.btn-pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ===== Images ===== */
+.img-plat {
+    object-fit: cover;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.img-plat:hover {
+    transform: scale(1.1);
+}
+
+/* ===== ANIMATIONS AVANCÉES ===== */
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.8); }
+}
+
+/* ===== PANIER ===== */
+
+#cartModal input[type="number"] {
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+#cartModal input[type="number"]:focus {
+    border-color: var(--primary-red);
+    outline: none;
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.3);
+}
+
+/* ===== CODE PROMO ===== */
+
+#promoCode {
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+#promoCode:focus {
+    border-color: var(--accent-yellow);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+
+@media (max-width: 768px) {
+    :root {
+        font-size: 14px;
+    }
+}
+
+/* ===== ACCESSIBILITÉ ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
